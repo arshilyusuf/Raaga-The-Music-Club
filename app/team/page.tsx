@@ -7,7 +7,6 @@ import TiltedCard from "@/Reactbits/TiltedCard";
 import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import GradualBlur from "@/Reactbits/GradualBlur";
 import LoadingOverlay from "@/components/LoadingOverlay";
-
 type RosterState = {
   heads: any[];
   core: any[];
@@ -191,18 +190,38 @@ export default function Page() {
                 <h1 className="text-white text-3xl sm:text-6xl text-center mb-7 sm:mb-10">
                   2nd Years
                 </h1>
-                <div className="flex flex-wrap justify-center gap-8">
+                <div className="flex flex-wrap justify-center gap-y-20 gap-x-7">
                   {roster.exes.map((person, i) => (
                     <div
                       key={i}
-                      className="w-full sm:w-[45%] lg:w-[22%] h-32.5 flex flex-col items-center justify-center rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 text-white"
+                      className="relative h-75 w-full sm:w-[45%] lg:w-[22%] flex justify-center"
                     >
-                      <p className="text-lg sm:text-xl font-semibold">
-                        {person.name}
-                      </p>
-                      <p className="text-sm sm:text-base text-white/70 mt-1">
-                        {person.title}
-                      </p>
+                      {person.instagramURL && (
+                        <div
+                          onClick={() =>
+                            window.open(person.instagramURL, "_blank")
+                          }
+                          className="absolute z-10 top-2 right-2 cursor-pointer opacity-80 hover:opacity-100 transition-opacity bg-black/30 rounded-full p-2"
+                        >
+                          <InstagramIcon size={26} />
+                        </div>
+                      )}
+                      <TiltedCard
+                        imageSrc={person.image}
+                        altText={person.title}
+                        captionText={person.name}
+                        containerHeight="350px"
+                        containerWidth="100%"
+                        imageHeight="350px"
+                        rotateAmplitude={12}
+                        scaleOnHover={1.05}
+                        showMobileWarning={false}
+                        showTooltip={false}
+                        displayOverlayContent
+                        overlayContent={
+                          <p className="tilted-card-demo-text">{person.name}</p>
+                        }
+                      />
                     </div>
                   ))}
                 </div>
@@ -213,18 +232,38 @@ export default function Page() {
                 <h1 className="text-white text-3xl sm:text-6xl text-center mb-7 sm:mb-10">
                   1st Years
                 </h1>
-                <div className="flex flex-wrap justify-center gap-8">
+                <div className="flex flex-wrap justify-center gap-y-20 gap-x-7">
                   {roster.firsts.map((person, i) => (
                     <div
                       key={i}
-                      className="w-full sm:w-[45%] lg:w-[22%] h-32.5 flex flex-col items-center justify-center rounded-2xl bg-white/10 backdrop-blur-lg border border-white/20 text-white"
+                      className="relative h-75 w-full sm:w-[45%] lg:w-[22%] flex justify-center"
                     >
-                      <p className="text-lg sm:text-xl font-semibold">
-                        {person.name}
-                      </p>
-                      <p className="text-sm sm:text-base text-white/70 mt-1">
-                        {person.title}
-                      </p>
+                      {person.instagramURL && (
+                        <div
+                          onClick={() =>
+                            window.open(person.instagramURL, "_blank")
+                          }
+                          className="absolute z-10 top-2 right-2 cursor-pointer opacity-80 hover:opacity-100 transition-opacity bg-black/30 rounded-full p-2"
+                        >
+                          <InstagramIcon size={26} />
+                        </div>
+                      )}
+                      <TiltedCard
+                        imageSrc={person.image}
+                        altText={person.title}
+                        captionText={person.name}
+                        containerHeight="350px"
+                        containerWidth="100%"
+                        imageHeight="350px"
+                        rotateAmplitude={12}
+                        scaleOnHover={1.05}
+                        showMobileWarning={false}
+                        showTooltip={false}
+                        displayOverlayContent
+                        overlayContent={
+                          <p className="tilted-card-demo-text">{person.name}</p>
+                        }
+                      />
                     </div>
                   ))}
                 </div>

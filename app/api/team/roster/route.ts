@@ -74,6 +74,10 @@ export async function GET(request: Request) {
       .map((m) => ({
         name: m.name,
         title: m.role || "Vocalist",
+        image:
+          m.photo_url ||
+          "/pictures/Shruti26 Profile Picture-1.png",
+        instagramURL: m.instagram || "",
       }));
     const firsts = activeMembers
       .filter(
@@ -84,6 +88,10 @@ export async function GET(request: Request) {
       .map((m) => ({
         name: m.name,
         title: m.role || "Vocalist",
+        image:
+          m.photo_url ||
+          "/pictures/Shruti26 Profile Picture-1.png",
+        instagramURL: m.instagram || "",
       }));
 
     const management = activeMembers
